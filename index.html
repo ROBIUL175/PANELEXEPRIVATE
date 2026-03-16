@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UID Bypass Admin — Neon Glass</title>
+
+<style>
+/* ---------- ROOT THEME ---------- */
+:root{
+  --bg:#050a1a;
+  --accent1:#6ee7f7;
+  --accent2:#a78bfa;
+  --accent3:#4fc3f7;
+  --radius:16px;
+  --glass:rgba(255,255,255,0.08);
+  --glass-border:rgba(255,255,255,0.12);
+  --shadow-neon:0 0 25px rgba(110,231,247,0.45), 0 0 50px rgba(167,139,250,0.32);
+}
+
+/* ---------- BACKGROUND WITH ANIMATED NEON GRADIENT ---------- */
+body{
+  margin:0;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background: radial-gradient(circle at 30% 20%, rgba(110,231,247,0.08), transparent 60%),
+              radial-gradient(circle at 80% 90%, rgba(167,139,250,0.08), transparent 50%),
+              var(--bg);
+  color:#eafaff;
+  overflow-x:hidden;
+  animation:bgmove 14s ease-in-out infinite alternate;
+}
+@keyframes bgmove{
+  0%{ background-position:0 0, 0 0, 0 0 }
+  100%{ background-position:10px 40px, -30px -20px, 0 0 }
+}
+
+/* ---------- FLOATING PARTICLES ---------- */
+.particle{
+  position:fixed;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  box-shadow:0 0 10px rgba(255,255,255,0.9);
+  opacity:0.5;
+  animation: floatUp 12s linear infinite;
+}
+@keyframes floatUp{
+  from{ transform: translateY(110vh) scale(0.5); opacity:0.2; }
+  to{ transform: translateY(-10vh) scale(1); opacity:0.8; }
+}
+
+/* ---------- MAIN CARD (ULTRA GLASS) ---------- */
+.card{
+  max-width:1000px;
+  margin:40px auto;
+  padding:32px;
+  border-radius:var(--radius);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  background: rgba(255,255,255,0.05);
+  border:1px solid var(--glass-border);
+  box-shadow:
+      0 10px 60px rgba(0,0,0,0.55),
+      inset 0 0 25px rgba(255,255,255,0.06),
+      0 0 45px rgba(110,231,247,0.18),
+      0 0 85px rgba(167,139,250,0.13);
+  position:relative;
+  overflow:hidden;
+}
+
+/* glowing gradient halo */
+.card::before{
+  content:"";
+  position:absolute;
+  width:180%;
+  height:180%;
+  left:-40%;
+  top:-40%;
+  background: conic-gradient(
+     from 45deg,
+     rgba(110,231,247,0.25),
+     rgba(167,139,250,0.2),
+     rgba(110,231,247,0.25)
+  );
+  opacity:0.16;
+  filter: blur(95px);
+  animation: spinhalo 18s linear infinite;
+}
+@keyframes spinhalo{
+  from{ transform: rotate(0deg); }
+  to{ transform: rotate(360deg); }
+}
+
+h1{
+  margin:0;
+  font-size:26px;
+  color:#e5faff;
+  text-shadow:0 0 12px rgba(110,231,247,0.35);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* neon pulse dot */
+.dot{
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent1),var(--accent2));
+  box-shadow:0 0 22px var(--accent1), 0 0 40px var(--accent2);
+  animation:pulse 2.8s infinite ease-in-out;
+}
+@keyframes pulse{
+  0%,100%{ transform:scale(1); opacity:1; }
+  50%{ transform:scale(1.4); opacity:0.7; }
+}
+
+/* ---------- FORM ---------- */
+form{
+  margin-top:18px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+input,button{
+  padding:13px 16px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.07);
+  color:#eafaff;
+  font-size:15px;
+  backdrop-filter:blur(6px);
+  transition:.18s ease;
+}
+
+/* focus glow */
+input:focus{
+  box-shadow:0 0 22px rgba(110,231,247,0.45);
+  transform:translateY(-2px);
+}
+
+/* add button */
+button{
+  cursor:pointer;
+  font-weight:600;
+  background:linear-gradient(90deg, rgba(110,231,247,0.22), rgba(167,139,250,0.22));
+  border:1px solid rgba(110,231,247,0.4);
+  box-shadow:0 0 20px rgba(110,231,247,0.25);
+}
+button:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 0 35px rgba(110,231,247,0.45);
+}
+
+/* ---------- TABLE ---------- */
+.tableWrap{
+  margin-top:20px;
+  overflow:auto;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  backdrop-filter:blur(6px);
+}
+
+th{
+  text-align:left;
+  padding:14px;
+  font-size:14px;
+  background:rgba(110,231,247,0.05);
+  color:#cdf7ff;
+  text-shadow:0 0 6px rgba(110,231,247,0.25);
+}
+
+td{
+  padding:12px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  color:#dff7ff;
+}
+tr:hover td{
+  background:rgba(255,255,255,0.06);
+}
+
+/* badges */
+.badge{
+  padding:6px 12px;
+  border-radius:20px;
+  font-weight:600;
+  font-size:13px;
+  text-shadow:0 0 6px rgba(0,0,0,0.6);
+}
+
+.badge.active{
+  background:linear-gradient(90deg, #6ee7f7, #a78bfa);
+  box-shadow:0 0 18px rgba(110,231,247,0.65);
+  color:#031017;
+}
+.badge.expired{
+  background:linear-gradient(90deg,#ff6b6b,#ff9b9b);
+  box-shadow:0 0 18px rgba(255,107,107,0.65);
+  color:white;
+}
+
+/* remove button */
+.removeBtn{
+  padding:8px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+  cursor:pointer;
+  color:#ffd3d3;
+  transition:.2s ease;
+}
+.removeBtn:hover{
+  box-shadow:0 0 20px rgba(255,107,107,0.4);
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+/* responsive */
+@media(max-width:720px){
+  form{ flex-direction:column; }
+  button{ width:100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- floating particles -->
+<script>
+for(let i=0;i<35;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDelay=(Math.random()*12)+"s";
+  p.style.opacity=Math.random()*0.8;
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="card">
+  <h1><span class="dot"></span> UID Bypass Admin Panel</h1>
+  <p>Logged in as: <strong>STX-FREE-N78PW</strong> — <a href="/logout" style="color:#9feeff;text-decoration:underline;">Logout</a></p>
+
+  <form id="addUidForm">
+    <input type="text" name="uid" placeholder="Enter UID" required>
+    <input type="date" name="expiry_date" required value="2026-04-15">
+    <button type="submit">➕ Add UID</button>
+  </form>
+
+  <div class="tableWrap">
+    <table id="uidTable">
+      <thead>
+        <tr><th>UID</th><th>Expiry</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+document.getElementById('addUidForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const fd=new FormData(this);
+  fetch('/add_uid',{method:'POST',body:fd})
+  .then(r=>r.json()).then(d=>{
+    if(d.success) location.reload();
+    else alert(d.error||'Error');
+  });
+});
+function removeUid(uid){
+  if(!confirm("Remove UID "+uid+" ?")) return;
+  const fd=new FormData(); fd.append("uid",uid);
+  fetch('/remove_uid',{method:'POST',body:fd})
+  .then(r=>r.json()).then(d=>{
+    if(d.success) location.reload();
+    else alert(d.error||'Error');
+  });
+}
+</script>
+
+</body>
+</html>
